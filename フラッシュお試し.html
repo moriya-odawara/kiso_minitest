@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生得的行動フラッシュカード</title>
+  <style>
+    body {
+      font-family: "Arial", sans-serif;
+      background-color: #f0f8f5;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 10px;
+    }
+    .card {
+      background-color: #fff;
+      border: 2px solid #a3c9a8;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 300px;
+      height: 140px;
+      margin: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      padding: 10px;
+    }
+    .card:hover {
+      transform: scale(1.03);
+    }
+    .card.flipped {
+      background-color: #dff0e2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" onclick="flip(this)">生得的行動とは何か？</div>
+  <div class="card" onclick="flip(this)">鳥が孵化直後に親を追いかける行動は？</div>
+  <div class="card" onclick="flip(this)">ミツバチが花の位置を仲間に伝える行動は？</div>
+  <div class="card" onclick="flip(this)">魚が群れで泳ぐ行動は生得的か学習的か？</div>
+  <div class="card" onclick="flip(this)">カッコウが他の鳥の巣に卵を産む行動は？</div>
+
+  <script>
+    const answers = [
+      "生まれつき備わっている、学習によらない行動のこと。",
+      "刷り込み（インプリンティング）",
+      "ダンス（８の字ダンスなど）",
+      "生得的行動",
+      "托卵という生得的行動"
+    ];
+
+    function flip(card) {
+      const index = Array.from(document.querySelectorAll('.card')).indexOf(card);
+      if (!card.classList.contains('flipped')) {
+        card.textContent = answers[index];
+        card.classList.add('flipped');
+      } else {
+        const questions = [
+          "生得的行動とは何か？",
+          "鳥が孵化直後に親を追いかける行動は？",
+          "ミツバチが花の位置を仲間に伝える行動は？",
+          "魚が群れで泳ぐ行動は生得的か学習的か？",
+          "カッコウが他の鳥の巣に卵を産む行動は？"
+        ];
+        card.textContent = questions[index];
+        card.classList.remove('flipped');
+      }
+    }
+  </script>
+
+</body>
+</html>
